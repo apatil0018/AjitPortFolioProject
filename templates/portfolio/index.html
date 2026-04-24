@@ -1,0 +1,378 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{{ owner.name }} — {{ owner.title }}" />
+  <title>{{ owner.name }} · {{ owner.title }}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#hero" class="nav-logo">{{ owner.name | truncatewords:1 }}<span class="accent">.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="{{ owner.resume_url }}" class="nav-cta" target="_blank">Résumé ↗</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+    <a href="{{ owner.resume_url }}" class="mobile-link accent" target="_blank">Résumé ↗</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow"><span class="dot"></span> Available for work</p>
+      <h1 class="hero-name">{{ owner.name }}</h1>
+      <h2 class="hero-title">{{ owner.title }}</h2>
+      <p class="hero-tagline">{{ owner.tagline }}</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+      <div class="hero-socials">
+        {% if owner.github %}<a href="{{ owner.github }}" target="_blank" class="social-link">GH</a>{% endif %}
+        {% if owner.linkedin %}<a href="{{ owner.linkedin }}" target="_blank" class="social-link">LI</a>{% endif %}
+        {% if owner.twitter %}<a href="{{ owner.twitter }}" target="_blank" class="social-link">TW</a>{% endif %}
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-number">01</span>
+        <span class="label-text">About Me</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-heading">Building software<br /><em>that matters.</em></h2>
+          <p class="about-bio">{{ owner.bio }}</p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-number">{{ projects.count }}5+</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">3+</span>
+              <span class="stat-label">Years Exp.</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">∞</span>
+              <span class="stat-label">Coffee cups</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-skills">
+          {% if skills %}
+            {% for category, skill_list in skills.items %}
+            <div class="skill-group">
+              <h4 class="skill-category">{{ category }}</h4>
+              <div class="skill-tags">
+                {% for skill in skill_list %}
+                <span class="skill-tag">{{ skill.name }}</span>
+                {% endfor %}
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <div class="skill-group">
+              <h4 class="skill-category">Languages</h4>
+              <div class="skill-tags">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">HTML</span>
+                 <span class="skill-tag">CSS</span>
+                <span class="skill-tag">SQL</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4 class="skill-category">Frameworks</h4>
+              <div class="skill-tags">
+                <span class="skill-tag">Django</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">FastAPI</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4 class="skill-category">Tools</h4>
+              <div class="skill-tags">
+                <span class="skill-tag">Git/GIHUB</span>
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">MS-SQL</span>
+                <span class="skill-tag">MY-SQL</span>
+                <span class="skill-tag">POSTGRE-SQL</span>
+                <span class="skill-tag">Mongodb</span>
+                <span class="skill-tag">Windows</span>
+                 <span class="skill-tag">Ubuntu</span>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects section" id="projects">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-number">03</span>
+        <span class="label-text">Projects</span>
+      </div>
+      <h2 class="section-heading">Things I've<br /><em>built.</em></h2>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="api">API</button>
+        <button class="filter-btn" data-filter="tool">Tools</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        {% if projects %}
+          {% for project in projects %}
+          <article class="project-card" data-category="{{ project.category }}">
+            <div class="card-top">
+              <span class="card-category">{{ project.get_category_display }}</span>
+              <div class="card-links">
+                {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" class="card-link" title="GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+                {% endif %}
+                {% if project.live_url %}
+                <a href="{{ project.live_url }}" target="_blank" class="card-link" title="Live">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                {% endif %}
+              </div>
+            </div>
+            <h3 class="card-title">{{ project.title }}</h3>
+            <p class="card-desc">{{ project.description | truncatewords:25 }}</p>
+            <div class="card-tech">
+              {% for tech in project.tech_list %}
+              <span class="tech-badge">{{ tech }}</span>
+              {% endfor %}
+            </div>
+          </article>
+          {% endfor %}
+        {% else %}
+          <!-- Demo cards when no DB data -->
+          <article class="project-card" data-category="web">
+            <div class="card-top">
+              <span class="card-category">Web Development</span>
+              <div class="card-links">
+                <a href="#" class="card-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">E-Commerce Platform</h3>
+            <p class="card-desc">A full-stack e-commerce solution with real-time inventory, payment processing, and an admin dashboard.</p>
+            <div class="card-tech">
+              <span class="tech-badge">Django</span>
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">JAVASCRIPT</span>
+              <span class="tech-badge">MYSQL</span>
+              <span class="tech-badge">PayPal</span>
+            </div>
+          </article>
+           <!-- Demo cards when no DB data -->
+          <article class="project-card" data-category="web">
+            <div class="card-top">
+              <span class="card-category">Web Development</span>
+              <div class="card-links">
+                <a href="#" class="card-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Coaching Institute Loan</h3>
+            <p class="card-desc">A full-stack Coaching Institute solution with real-time application, payment processing, and an admin dashboard.</p>
+            <div class="card-tech">
+              <span class="tech-badge">Django</span>
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">JAVASCRIPT</span>
+              <span class="tech-badge">MYSQL</span>
+              <span class="tech-badge">Razarpay</span>
+            </div>
+          </article>
+           <!-- Demo cards when no DB data -->
+          <article class="project-card" data-category="web">
+            <div class="card-top">
+              <span class="card-category">Web Development</span>
+              <div class="card-links">
+                <a href="#" class="card-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">Health Care System</h3>
+            <p class="card-desc">A full-stack Health Care Platform with real-time application, payment processing, and an admin dashboard.</p>
+            <div class="card-tech">
+              <span class="tech-badge">Django</span>
+              <span class="tech-badge">HTML</span>
+              <span class="tech-badge">CSS</span>
+              <span class="tech-badge">JAVASCRIPT</span>
+              <span class="tech-badge">MYSQL</span>
+              <span class="tech-badge">PayPal</span>
+            </div>
+          </article>
+          <article class="project-card" data-category="api">
+            <div class="card-top">
+              <span class="card-category">API / Backend</span>
+              <div class="card-links">
+                <a href="#" class="card-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">REST API Gateway</h3>
+            <p class="card-desc">High-performance API gateway with rate limiting, auth, caching, and detailed analytics dashboard.</p>
+            <div class="card-tech">
+              <span class="tech-badge">RESTAPI</span>
+              <span class="tech-badge">Redis</span>
+              <span class="tech-badge">AWS</span>
+              <span class="tech-badge">JWT</span>
+            </div>
+          </article>
+          <article class="project-card" data-category="tool">
+            <div class="card-top">
+              <span class="card-category">Tool / CLI</span>
+              <div class="card-links">
+                <a href="#" class="card-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="card-title">DevOps Automation CLI</h3>
+            <p class="card-desc">A CLI toolkit to automate deployment pipelines, environment setup, and server provisioning tasks.</p>
+            <div class="card-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Click</span>
+              <span class="tech-badge">Apache</span>
+              <span class="tech-badge">Nginx</span>
+              <span class="tech-badge">Gunicorn</span>
+               <span class="tech-badge">NSSM</span>
+            </div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="card-top">
+              <span class="card-category">Web Development</span>
+              <div class="card-links"></div>
+            </div>
+            <h3 class="card-title">Real-time Chat App</h3>
+            <p class="card-desc">WebSocket-based chat application with rooms, file sharing, read receipts, and end-to-end encryption.</p>
+            <div class="card-tech">
+              <span class="tech-badge">Django Channels</span>
+              <span class="tech-badge">WebSockets</span>
+              <span class="tech-badge">Redis</span>
+              <span class="tech-badge">RESTAPI</span>
+            </div>
+          </article>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="section-label">
+        <span class="label-number">03</span>
+        <span class="label-text">Contact</span>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-left">
+          <h2 class="section-heading">Let's build<br /><em>something.</em></h2>
+          <p class="contact-desc">Have a project in mind, want to collaborate, or just want to say hi? My inbox is open.</p>
+          <a href="mailto:{{ owner.email }}" class="contact-email">{{ owner.email }}</a>
+          <div class="contact-socials">
+            {% if owner.github %}<a href="{{ owner.github }}" target="_blank" class="social-pill">GitHub ↗</a>{% endif %}
+            {% if owner.linkedin %}<a href="{{ owner.linkedin }}" target="_blank" class="social-pill">LinkedIn ↗</a>{% endif %}
+          </div>
+        </div>
+        <div class="contact-right">
+          <form class="contact-form" id="contactForm" method="POST" action="{% url 'contact' %}">
+            {% csrf_token %}
+            <div class="form-row">
+              <div class="form-group">
+                <label for="id_name">Name</label>
+                {{ contact_form.name }}
+                {% if contact_form.name.errors %}<span class="field-error">{{ contact_form.name.errors.0 }}</span>{% endif %}
+              </div>
+              <div class="form-group">
+                <label for="id_email">Email</label>
+                {{ contact_form.email }}
+                {% if contact_form.email.errors %}<span class="field-error">{{ contact_form.email.errors.0 }}</span>{% endif %}
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="id_subject">Subject</label>
+              {{ contact_form.subject }}
+            </div>
+            <div class="form-group">
+              <label for="id_message">Message</label>
+              {{ contact_form.message }}
+            </div>
+            <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loading" hidden>Sending…</span>
+            </button>
+            <div class="form-success" id="formSuccess" hidden>
+              <span>✓</span> Message sent! I'll get back to you soon.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-name">{{ owner.name }}<span class="accent">.</span></span>
+      <span class="footer-copy">Designed & built with Django · {{ owner.email }}</span>
+      <span class="footer-year">© 2025</span>
+    </div>
+  </footer>
+
+  {% if messages %}
+  <div class="toast-container" id="toastContainer">
+    {% for message in messages %}
+    <div class="toast toast-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

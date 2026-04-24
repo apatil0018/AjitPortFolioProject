@@ -1,0 +1,29 @@
+from django import forms
+from .models import ContactMessage
+
+
+class ContactForm(forms.ModelForm):
+    class Meta:
+        model = ContactMessage
+        fields = ['name', 'email', 'subject', 'message']
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'placeholder': 'John Doe',
+                'class': 'form-input',
+                'autocomplete': 'name',
+            }),
+            'email': forms.EmailInput(attrs={
+                'placeholder': 'john@example.com',
+                'class': 'form-input',
+                'autocomplete': 'email',
+            }),
+            'subject': forms.TextInput(attrs={
+                'placeholder': "What's this about?",
+                'class': 'form-input',
+            }),
+            'message': forms.Textarea(attrs={
+                'placeholder': 'Tell me about your project or just say hi...',
+                'class': 'form-input',
+                'rows': 5,
+            }),
+        }
